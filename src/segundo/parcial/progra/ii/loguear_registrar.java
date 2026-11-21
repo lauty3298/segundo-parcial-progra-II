@@ -5,23 +5,19 @@ import java.io.IOException;
 import java.util.*;
 
 public class loguear_registrar {
-
-    String logear;
-    String registrar;
-
     Scanner in = new Scanner(System.in);
 
     leer_archivos archivo = new leer_archivos();
 
-    String ruta = "src/segundo/parcial/progra/ii/usuarios.txt";
+    String ruta = "src/segundo/parcial/progra/ii/usuarios.json";
 
     public loguear_registrar(String logear, String registrar) {
-        this.logear = logear;
-        this.registrar = registrar;
     }
 
     // INICIAR SESION
-    public void setLogear(String logear) {
+   public HashMap<String, HashMap<String, String>> setLogear(String logear) {
+
+        HashMap<String, HashMap<String, String>> perfil_logeado;
 
         System.out.println("\n--- INICIO DE SESION ---");
 
@@ -31,113 +27,108 @@ public class loguear_registrar {
         System.out.println("Ingrese su contraseña:");
         String contraseña = in.nextLine();
 
+        
+        
         try {
-
-            String contenido = archivo.leer(ruta);
-
-            if (contenido == null) {
+            perfil_logeado = archivo.leer(ruta);
+            
+            if (perfil_logeado == null || perfil_logeado.isEmpty()) {
                 System.out.println("No hay usuarios registrados.");
-                return;
+                return null;
             }
+            
 
-            String[] usuarios = contenido.split("\n");
+            // Comprobar que ambos datos pertenezcan al mismo perfil
+            if (usuario.equals(perfil_logeado.get("usuario"))) {
+                if (contraseña.equals(perfil_logeado.get("contraseña"))) {
+                    System.out.println("Inicio de sesion exitoso.\nBienvenido " + usuario);
 
-            for (String linea : usuarios) {
-
-                String[] datos = linea.split(";", 2);
-
-                if (datos.length == 2) {
-
-                    if (datos[0].equals(usuario)
-                            && datos[1].equals(contraseña)) {
-
-                        System.out.println("Inicio de sesion exitoso.\n Bienvenido " + datos[0]);
-                        return;
-                    }
+                    return perfil_logeado;
+                } else {
+                    System.out.println("contraseña incorrecta.");
+                    return null;
                 }
-            }
-
-            System.out.println("Usuario o contraseña incorrectos.");
-
-        } catch (Exception e) {
-            System.out.println("Error al iniciar sesion: " + e);
-        }
-    }
-
-    // REGISTRAR USUARIO
-    public void setRegistrar(String registrar) {
-
-        System.out.println("\n--- REGISTRO ---");
-
-        String usuario = usur_name();
-
-        // Comprobar si el usuario ya existe
-        try {
-
-            String contenido = archivo.leer("usuarios.");
-
-            if (contenido != null) {
-
-                String[] usuarios = contenido.split("\n");
-
-                for (String linea : usuarios) {
-
-                    String[] datos = linea.split(";", 2);
-
-                    if (datos.length == 2 &&
-                            datos[0].equals(usuario)) {
-
-                        System.out.println("El usuario ya existe.");
-                        return;
-                    }
-                }
+                
+            } else {
+                System.out.println("Usuario incorrecto.");
+                return null;
             }
 
         } catch (IOException e) {
-            // Si el archivo todavía no existe,
-            // se podrá crear al registrar el primer usuario.
+            System.out.println("Error al iniciar sesion: " + e);
         }
+
+        return null;
+}
+
+
+    // REGISTRAR USUARIO
+    public void setRegistrar(String registrar) {
+        System.out.println("\n--- REGISTRO DE USUARIO ---");
+
+        String usu = usur_name();
 
         String contraseña = usur_pass();
 
-        // Guardar en el archivo
-        System.out.println(ruta + " " + usuario + " " + contraseña );
-        
-        archivo.escribir(ruta, usuario + ";" + contraseña);
+        // TERCER REQUISITO: CONDICION ESPECIAL
+        String condicion = usur_condicion();
 
-        System.out.println("Usuario registrado con exito.");
+        // Guardar información del usuario
+        // Crear diccionario del usuario
+        Map<String, String> guardar = new LinkedHashMap<>();
+
+        guardar.put("usuario", usu);
+        guardar.put("contraseña", contraseña);
+        guardar.put("condicion", condicion);
+
+        // Escribir diccionario
+        archivo.escribir(ruta, guardar);
+
+        System.out.println("Usuario registrado con éxito.");
     }
 
     // VALIDAR NOMBRE
+    
     public String usur_name() {
-
         String temp;
 
         while (true) {
-
             System.out.println("Ingrese un nombre de usuario:");
             temp = in.nextLine();
 
-            if (!temp.isEmpty() && !temp.contains(";")) {
-                return temp;
-            } else {
+            if (temp.isEmpty() || temp.contains("\"")) {
                 System.out.println("Nombre invalido.");
+                continue;
             }
+
+            try {
+                HashMap<String, HashMap<String, String>> contenido = archivo.leer(ruta);
+
+                if (contenido.containsKey(temp)) {
+                    System.out.println("El usuario ya existe.");
+                    continue;
+                }
+
+            } catch (IOException e) {
+                System.out.println("Error al leer el archivo.");
+                continue;
+            }
+
+            return temp;
         }
     }
 
+
     // VALIDAR CONTRASEÑA
     public String usur_pass() {
-
         String temp;
 
         while (true) {
-
             System.out.println(
-                "Ingrese una contraseña con los siguientes parametros:\n" +
-                "- Minimo 8 caracteres\n" +
-                "- Un caracter especial\n" +
-                "- Un numero"
+                    "Ingrese una contraseña con los siguientes parametros:\n" +
+                    "- Minimo 8 caracteres\n" +
+                    "- Un caracter especial\n" +
+                    "- Un numero"
             );
 
             temp = in.nextLine();
@@ -150,6 +141,42 @@ public class loguear_registrar {
                 return temp;
             } else {
                 System.out.println("La contraseña no cumple los requisitos.");
+            }
+        }
+    }
+
+    // VALIDAR CONDICION ESPECIAL
+    public String usur_condicion() {
+
+        int opcion;
+
+        while (true) {
+
+            System.out.println("\n--- CONDICION DEL USUARIO ---\n"
+                    + "Seleccione una opcion:\n"
+                    + "1. Discapacidad\n"
+                    + "2. Jubilado\n"
+                    + "3. Veterano\n"
+                    + "4. Ninguno de los anteriores\n"
+                    + "Opcion: ");
+
+            try {
+                opcion = Integer.parseInt(in.nextLine());
+
+                switch (opcion) {
+                    case 1 -> {return "Discapacidad";
+                    }
+                    case 2 -> {return "Jubilado";
+                    }
+                    case 3 -> {return "Veterano";
+                    }
+                    case 4 -> {return "Ninguno";
+                    }
+                    default -> System.out.println("Opcion invalida.");
+                }
+
+            } catch (NumberFormatException e) {
+                System.out.println("Debe ingresar un numero.");
             }
         }
     }
