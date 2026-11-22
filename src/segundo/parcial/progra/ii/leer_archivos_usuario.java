@@ -5,7 +5,7 @@ import java.io.*;
 import java.util.HashMap;
 import java.util.Map;
 
-public class leer_archivos {
+public class leer_archivos_usuario {
 
     // LEER
     

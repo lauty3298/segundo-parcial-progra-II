@@ -7,7 +7,7 @@ import java.util.*;
 public class loguear_registrar {
     Scanner in = new Scanner(System.in);
 
-    leer_archivos archivo = new leer_archivos();
+    leer_archivos_usuario archivo = new leer_archivos_usuario();
 
     String ruta = "src/segundo/parcial/progra/ii/usuarios.json";
 
