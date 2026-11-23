@@ -1,14 +1,7 @@
 {
     "lautaro": {
-        "condicion": "Jubilado",
+        "usuario": "lautaro",
+        "condicion": "Veterano",
         "contraseña": "vallejos1?"
-    },
-    "jackspock": {
-        "condicion": "Discapacidad",
-        "contraseña": "Vallejos1?"
-    },
-    "Lautaro": {
-        "condicion": "Discapacidad",
-        "contraseña": "Vallejos1?"
     }
 }
