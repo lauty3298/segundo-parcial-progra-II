@@ -22,7 +22,7 @@ public class SegundoParcialPrograII {
         Scanner in = new Scanner(System.in);
         int opcion;
         
-        HashMap<String, String> perfil_activo = null;
+        HashMap<String, Object> perfil_activo = null;
         boolean bandera = true;
         boolean bandera2 = true;
         
@@ -43,7 +43,7 @@ public class SegundoParcialPrograII {
                         break;
                    case 2:
 
-                       perfil_activo = usu.setLogear("");
+                       perfil_activo = usu.setLogear();
 
                         if (perfil_activo != null) {
                             bandera = false;
@@ -71,9 +71,10 @@ public class SegundoParcialPrograII {
         
         // aca se entra si es que el usuario inicio sesion
 
-        System.out.println("bienvenido " + perfil_activo.get("usuario"));
+        System.out.println("bienvenido/a " + perfil_activo.get("usuario"));
         
         cartelera cartelera = new cartelera();
+        ver_reservas reservas = new ver_reservas("", "");
         
         while (bandera2) { 
             
@@ -87,9 +88,12 @@ public class SegundoParcialPrograII {
             
                 switch (opcion) {
                     case 1:
-                        cartelera.peliculas();
+                        cartelera.peliculas(perfil_activo);
                         break;
                    case 2:
+                       String anuncio = reservas.reservas(perfil_activo);
+                       
+                       System.out.println(anuncio);
                         break;
                     case 3:
                         System.out.println("¡Gracias por usar el sistema!");
@@ -104,7 +108,6 @@ public class SegundoParcialPrograII {
                     
                 }
             
-            bandera2 = false;
         }
         
     }

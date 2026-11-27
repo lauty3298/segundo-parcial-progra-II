@@ -1,3 +1,7 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
 package segundo.parcial.progra.ii;
 
 import java.io.IOException;
@@ -16,7 +20,7 @@ public class loguear_registrar {
 
     // INICIAR SESION
 
-    public HashMap<String, String> setLogear(String logear) {
+    public HashMap<String, Object> setLogear() {
 
         System.out.println("\n--- INICIO DE SESION ---");
 
@@ -28,7 +32,7 @@ public class loguear_registrar {
 
         try {
 
-            HashMap<String, HashMap<String, String>> usuarios = archivo.leer(ruta);
+            HashMap<String, HashMap<String, Object>> usuarios = archivo.leerU(ruta);
 
             if (usuarios == null || usuarios.isEmpty()) {
                 System.out.println("No hay usuarios registrados.");
@@ -36,7 +40,7 @@ public class loguear_registrar {
             }
 
             // Buscar usuario
-            HashMap<String, String> perfil = usuarios.get(usuario);
+            HashMap<String, Object> perfil = usuarios.get(usuario);
 
             if (perfil == null) {
                 System.out.println("El usuario no existe.");
@@ -66,28 +70,26 @@ public class loguear_registrar {
 
     // REGISTRAR USUARIO
 
-    public void setRegistrar(String registrar) {
+    public void setRegistrar(String registrar) throws IOException {
 
-        System.out.println("\n--- REGISTRO DE USUARIO ---");
+    System.out.println("\n--- REGISTRO DE USUARIO ---");
 
-        String usuario = usur_name();
+    String usuario = usur_name();
 
-        String contraseña = usur_pass();
+    String contraseña = usur_pass();
 
-        String condicion = usur_condicion();
+    // Crear diccionario del usuario
+    HashMap<String, Object> guardar = new HashMap<>();
 
-        // Crear diccionario del usuario
-        Map<String, String> guardar = new LinkedHashMap<>();
+    guardar.put("reservas", new ArrayList<Integer>());
+    guardar.put("usuario", usuario);
+    guardar.put("contraseña", contraseña);
 
-        guardar.put("usuario", usuario);
-        guardar.put("contraseña", contraseña);
-        guardar.put("condicion", condicion);
+    // Guardar información
+    archivo.escribirU(ruta, guardar);
 
-        // Guardar información
-        archivo.escribir(ruta, guardar);
-
-        System.out.println("Usuario registrado con éxito.");
-    }
+    System.out.println("Usuario registrado con éxito.");
+}
 
 
     // VALIDAR NOMBRE
@@ -108,7 +110,7 @@ public class loguear_registrar {
 
             try {
 
-                HashMap<String, HashMap<String, String>> contenido = archivo.leer(ruta);
+                HashMap<String, HashMap<String, Object>> contenido = archivo.leerU(ruta);
 
                 if (contenido.containsKey(temp)) {
                     System.out.println("El usuario ya existe.");
@@ -154,52 +156,5 @@ public class loguear_registrar {
             System.out.println("La contraseña no cumple los requisitos.");
         }
     }
-
-
-    // VALIDAR CONDICION ESPECIAL
-
-    public String usur_condicion() {
-
-        int opcion;
-
-        while (true) {
-
-            System.out.println(
-                    "\n--- CONDICION DEL USUARIO ---\n"
-                    + "Seleccione una opcion:\n"
-                    + "1- Discapacidad\n"
-                    + "2- Jubilado\n"
-                    + "3- Veterano\n"
-                    + "4- Ninguno de los anteriores\n"
-                    + "Opcion: "
-            );
-
-            try {
-
-                opcion = Integer.parseInt(in.nextLine());
-
-                switch (opcion) {
-
-                    case 1:
-                        return "Discapacidad";
-
-                    case 2:
-                        return "Jubilado";
-
-                    case 3:
-                        return "Veterano";
-
-                    case 4:
-                        return "Ninguno";
-
-                    default:
-                        System.out.println("Opcion invalida.");
-                }
-
-            } catch (NumberFormatException e) {
-
-                System.out.println("Debe ingresar un numero.");
-            }
-        }
-    }
 }
+

@@ -1,7 +1,17 @@
 {
     "lautaro": {
+        "reservas": [2],
         "usuario": "lautaro",
-        "condicion": "Veterano",
+        "contraseña": "vallejos1?"
+    },
+    "marshall": {
+        "reservas": [],
+        "usuario": "marshall",
+        "contraseña": "vallejos1?"
+    },
+    "matute": {
+        "reservas": [],
+        "usuario": "matute",
         "contraseña": "vallejos1?"
     }
 }
