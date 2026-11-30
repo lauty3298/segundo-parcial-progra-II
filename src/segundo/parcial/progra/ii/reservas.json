@@ -1,10 +1,26 @@
 {
-    "2": {
-        "num_comprobante": "2",
+    "3": {
+        "num_comprobante": "3",
         "sala": "4",
         "titulo": "the true show",
-        "duración": "21:00",
-        "importe": "4000",
-        "butaca": "A4"
+        "duración": "16:00",
+        "importe": "0",
+        "butaca": "C1"
+    },
+    "4": {
+        "num_comprobante": "4",
+        "sala": "5",
+        "titulo": "lo que el aire se volo",
+        "duración": "15:00",
+        "importe": "6000",
+        "butaca": "B2"
+    },
+    "5": {
+        "num_comprobante": "5",
+        "sala": "5",
+        "titulo": "lo que el aire se volo",
+        "duración": "10:00",
+        "importe": "6000",
+        "butaca": "A5"
     }
 }

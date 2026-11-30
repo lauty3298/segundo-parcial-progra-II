@@ -1,0 +1,187 @@
+/* =====================================================================
+   PALETA: negro puro + rojos.
+   Fondos: #000000 / #0a0a0a / #171717 / #262626   Rojos: #ef4444 #dc2626 #b91c1c #991b1b
+   ===================================================================== */
+ 
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+ 
+.fondo {
+    -fx-background-color: radial-gradient(center 50% 40%, radius 80%, #3b0d0d, #0a0a0a 70%, #000000);
+}
+ 
+.tarjeta {
+    -fx-background-color: rgba(10, 10, 10, 0.92);
+    -fx-background-radius: 22;
+    -fx-border-color: rgba(239, 68, 68, 0.40);
+    -fx-border-radius: 22;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 30, 0.1, 0, 10);
+}
+ 
+.icono-grande { -fx-font-size: 64px; }
+.titulo       { -fx-text-fill: white; -fx-font-size: 26px; -fx-font-weight: bold; -fx-letter-spacing: 3; }
+.subtitulo    { -fx-text-fill: #a3a3a3; -fx-font-size: 14px; -fx-padding: 0 0 12 0; }
+ 
+/* ---- botones del menú de inicio ---- */
+.boton-menu {
+    -fx-background-color: linear-gradient(to right, #ef4444, #b91c1c);
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 12;
+    -fx-padding: 14 20;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+}
+.boton-menu:hover {
+    -fx-background-color: linear-gradient(to right, #f87171, #dc2626);
+    -fx-effect: dropshadow(gaussian, rgba(239, 68, 68, 0.55), 16, 0.2, 0, 3);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+.boton-menu:pressed { -fx-scale-x: 0.98; -fx-scale-y: 0.98; }
+ 
+/* ---- botón salir / volver (más discreto) ---- */
+.boton-menu.boton-salir {
+    -fx-background-color: transparent;
+    -fx-border-color: #404040;
+    -fx-border-radius: 12;
+    -fx-text-fill: #d4d4d4;
+}
+.boton-menu.boton-salir:hover {
+    -fx-border-color: #f87171;
+    -fx-text-fill: #f87171;
+    -fx-effect: none;
+}
+ 
+/* ---- tiles del menú principal ---- */
+.boton-tile {
+    -fx-background-color: #171717;
+    -fx-background-radius: 18;
+    -fx-border-color: #262626;
+    -fx-border-radius: 18;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.6), 12, 0.1, 0, 4);
+}
+.boton-tile:hover {
+    -fx-background-color: linear-gradient(to bottom right, #ef4444, #7f1d1d);
+    -fx-translate-y: -6;
+    -fx-effect: dropshadow(gaussian, rgba(239, 68, 68, 0.5), 22, 0.2, 0, 8);
+}
+.boton-tile:pressed { -fx-scale-x: 0.97; -fx-scale-y: 0.97; }
+.icono-tile  { -fx-font-size: 46px; }
+.texto-tile  { -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; }
+ 
+.boton-tile.boton-salir:hover {
+    -fx-background-color: linear-gradient(to bottom right, #404040, #171717);
+    -fx-effect: dropshadow(gaussian, rgba(163, 163, 163, 0.30), 22, 0.2, 0, 8);
+}
+ 
+/* ---- formularios (login / registro) ---- */
+.text-field, .password-field {
+    -fx-background-color: #171717;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: #737373;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #262626;
+    -fx-padding: 13 16;
+    -fx-font-size: 14px;
+}
+.text-field:focused, .password-field:focused {
+    -fx-border-color: #ef4444;
+}
+ 
+.requisitos { -fx-text-fill: #a3a3a3; -fx-font-size: 12px; -fx-line-spacing: 2; }
+ 
+.mensaje        { -fx-font-size: 13px; }
+.mensaje.error  { -fx-text-fill: #f87171; }
+.mensaje.ok     { -fx-text-fill: #4ade80; }
+ 
+/* =====================================================================
+   CARTELERA
+   ===================================================================== */
+ 
+/* ---- combos (día / horario) ---- */
+.combo-box {
+    -fx-background-color: #171717;
+    -fx-background-radius: 12;
+    -fx-border-color: #262626;
+    -fx-border-radius: 12;
+    -fx-padding: 6 8;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+}
+.combo-box:focused { -fx-border-color: #ef4444; }
+.combo-box .list-cell { -fx-text-fill: white; -fx-background-color: transparent; }
+.combo-box .arrow-button { -fx-background-color: transparent; }
+.combo-box .arrow { -fx-background-color: #ef4444; }
+.combo-box-popup .list-view { -fx-background-color: #0a0a0a; -fx-background-radius: 8; -fx-border-color: #404040; }
+.combo-box-popup .list-cell { -fx-text-fill: white; -fx-background-color: #0a0a0a; -fx-padding: 8 12; }
+.combo-box-popup .list-cell:hover,
+.combo-box-popup .list-cell:selected { -fx-background-color: #b91c1c; }
+ 
+/* ---- sala de butacas ---- */
+.pantalla {
+    -fx-text-fill: #a3a3a3;
+    -fx-font-size: 11px;
+    -fx-letter-spacing: 4;
+    -fx-padding: 6 0;
+    -fx-border-color: transparent transparent #ef4444 transparent;
+    -fx-border-width: 0 0 3 0;
+}
+.etiqueta-butaca { -fx-text-fill: #a3a3a3; -fx-font-size: 12px; -fx-font-weight: bold; }
+ 
+.butaca {
+    -fx-background-color: #262626;
+    -fx-background-radius: 8;
+    -fx-text-fill: #737373;
+    -fx-min-width: 42;
+    -fx-min-height: 36;
+    -fx-cursor: hand;
+}
+.butaca:hover    { -fx-background-color: #404040; }
+.butaca:selected { -fx-background-color: #ef4444; -fx-effect: dropshadow(gaussian, rgba(239, 68, 68, 0.55), 10, 0.2, 0, 2); }
+.butaca:disabled { -fx-background-color: #0f0f0f; -fx-text-fill: #7f1d1d; -fx-opacity: 1; -fx-cursor: default; }
+ 
+/* ---- comprobante ---- */
+.texto-detalle { -fx-text-fill: #e5e5e5; -fx-font-size: 15px; -fx-line-spacing: 4; }
+ 
+/* =====================================================================
+   RESERVAS
+   ===================================================================== */
+ 
+.reserva-card {
+    -fx-background-color: #171717;
+    -fx-background-radius: 14;
+    -fx-border-color: rgba(239, 68, 68, 0.40);
+    -fx-border-radius: 14;
+    -fx-padding: 14 18;
+}
+.reserva-titulo  { -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-letter-spacing: 1; }
+.reserva-detalle { -fx-text-fill: #a3a3a3; -fx-font-size: 13px; -fx-line-spacing: 3; }
+ 
+.scroll-pane { -fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 0; }
+.scroll-pane > .viewport { -fx-background-color: transparent; }
+.scroll-pane .scroll-bar { -fx-background-color: transparent; }
+.scroll-pane .scroll-bar .thumb { -fx-background-color: #7f1d1d; -fx-background-radius: 6; }
+.scroll-pane .scroll-bar .track,
+.scroll-pane .scroll-bar .increment-button,
+.scroll-pane .scroll-bar .decrement-button { -fx-background-color: transparent; -fx-padding: 0; }
+ 
+/* ---- anular compra ---- */
+.boton-anular {
+    -fx-background-color: transparent;
+    -fx-border-color: #404040;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-text-fill: #d4d4d4;
+    -fx-font-size: 12px;
+    -fx-padding: 6 14;
+    -fx-cursor: hand;
+}
+.boton-anular:hover { -fx-border-color: #f87171; -fx-text-fill: #f87171; }
+.boton-anular-si { -fx-background-color: #b91c1c; -fx-border-color: #b91c1c; -fx-text-fill: white; }
+.boton-anular-si:hover { -fx-background-color: #dc2626; -fx-text-fill: white; }
+ 

@@ -1,6 +1,6 @@
 {
     "lautaro": {
-        "reservas": [2],
+        "reservas": [3, 4],
         "usuario": "lautaro",
         "contraseña": "vallejos1?"
     },
@@ -12,6 +12,11 @@
     "matute": {
         "reservas": [],
         "usuario": "matute",
+        "contraseña": "vallejos1?"
+    },
+    "escalibur": {
+        "reservas": [5],
+        "usuario": "escalibur",
         "contraseña": "vallejos1?"
     }
 }
